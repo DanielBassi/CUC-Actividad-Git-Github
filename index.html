@@ -201,6 +201,27 @@
             </code>
         </pre>
     </section>
+
+    <section>
+        <h2 class="text-2xl font-semibold mb-3">Ejemplo: Patrón Singleton</h2>
+        <p class="mb-3">El patrón Singleton garantiza que una clase tenga una única instancia y proporciona un punto de acceso global a ella.</p>
+        <pre class="bg-gray-900 text-green-200 p-4 rounded-lg text-sm overflow-x-auto">
+            <code>
+                // Ejemplo en JavaScript
+                class Singleton {
+                    static instancia;
+                    constructor() {
+                        if (Singleton.instancia) return Singleton.instancia;
+                        Singleton.instancia = this;
+                    }
+                }
+
+                const a = new Singleton();
+                const b = new Singleton();
+                console.log(a === b); // true
+            </code>
+        </pre>
+    </section>
   </main>
 
   <footer class="bg-gray-800 text-gray-200 text-center py-4 mt-8">
