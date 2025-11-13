@@ -101,6 +101,54 @@
             </code>
         </pre>
     </section>
+
+    <section class="mt-10">
+        <h2 class="text-2xl font-semibold mb-3">Ejemplo: Patrón Decorator</h2>
+        <p class="mb-3">
+            El patrón <strong>Decorator</strong> permite agregar comportamientos adicionales a un objeto dinámicamente,
+            sin modificar su código original. Es muy útil cuando se desea extender funcionalidades de forma flexible.
+        </p>
+
+        <pre class="bg-gray-900 text-green-200 p-4 rounded-lg text-sm overflow-x-auto">
+            <code>
+                // Ejemplo en JavaScript
+                class Cafe {
+                    costo() {
+                        return 5;
+                    }
+                }
+
+                // Decoradores
+                class Leche {
+                    constructor(cafe) {
+                        this.cafe = cafe;
+                    }
+                    costo() {
+                        return this.cafe.costo() + 2;
+                    }
+                }
+
+                class Azucar {
+                    constructor(cafe) {
+                        this.cafe = cafe;
+                    }
+                    costo() {
+                        return this.cafe.costo() + 1;
+                    }
+                }
+
+                // Uso
+                let miCafe = new Cafe();
+                console.log("Café simple:", miCafe.costo()); // 5
+
+                miCafe = new Leche(miCafe);
+                console.log("Café con leche:", miCafe.costo()); // 7
+
+                miCafe = new Azucar(miCafe);
+                console.log("Café con leche y azúcar:", miCafe.costo()); // 8
+            </code>
+        </pre>
+    </section>
   </main>
 
   <footer class="bg-gray-800 text-gray-200 text-center py-4 mt-8">
