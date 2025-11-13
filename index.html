@@ -149,6 +149,58 @@
             </code>
         </pre>
     </section>
+
+    <section class="mt-10">
+        <h2 class="text-2xl font-semibold mb-3">Ejemplo: Patrón Observer</h2>
+        <p class="mb-3">
+            El patrón <strong>Observer</strong> permite que un objeto (el sujeto) notifique automáticamente a una lista de observadores cuando su estado cambia. 
+            Es muy utilizado en sistemas de eventos, interfaces gráficas y programación reactiva.
+        </p>
+
+        <pre class="bg-gray-900 text-green-200 p-4 rounded-lg text-sm overflow-x-auto">
+            <code>
+            // Ejemplo en JavaScript
+            class Subject {
+                constructor() {
+                    this.observers = [];
+                }
+
+                subscribe(observer) {
+                    this.observers.push(observer);
+                }
+
+                unsubscribe(observer) {
+                    this.observers = this.observers.filter(obs => obs !== observer);
+                }
+
+                notify(data) {
+                    this.observers.forEach(observer => observer.update(data));
+                }
+            }
+
+            class Observer {
+                constructor(nombre) {
+                    this.nombre = nombre;
+                }
+
+                update(data) {
+                    console.log(`${this.nombre} recibió la actualización:`, data);
+                }
+            }
+
+            // Uso
+            const subject = new Subject();
+
+            const obs1 = new Observer("Observador 1");
+            const obs2 = new Observer("Observador 2");
+
+            subject.subscribe(obs1);
+            subject.subscribe(obs2);
+
+            subject.notify("Nuevo estado disponible");
+            </code>
+        </pre>
+    </section>
   </main>
 
   <footer class="bg-gray-800 text-gray-200 text-center py-4 mt-8">
