@@ -45,6 +45,62 @@
         <li><strong>Patrones de Comportamiento:</strong> Definen cómo interactúan los objetos. Ejemplo: Observer, Strategy.</li>
       </ul>
     </section>
+
+    <section class="mt-10">
+        <h2 class="text-2xl font-semibold mb-3">Ejemplo: Patrón Factory Method(Mi patrón de diseñor favorito)</h2>
+        <p class="mb-3">
+            El patrón <strong>Factory Method</strong> proporciona una interfaz para crear objetos en una superclase,
+            permitiendo que las subclases alteren el tipo de objetos que se crean. 
+            Ayuda a centralizar la creación de instancias y facilita la extensibilidad del código.
+        </p>
+
+        <pre class="bg-gray-900 text-green-200 p-4 rounded-lg text-sm overflow-x-auto">
+            <code>
+                // Ejemplo en JavaScript
+
+                // Clase base
+                class Transporte {
+                    entregar() {
+                        throw new Error("Este método debe ser implementado por una subclase");
+                    }
+                }
+
+                // Subclases concretas
+                class Camion extends Transporte {
+                    entregar() {
+                        return "Entrega por carretera";
+                    }
+                }
+
+                class Barco extends Transporte {
+                    entregar() {
+                        return "Entrega por mar";
+                    }
+                }
+
+                // Fábrica
+                class CreadorTransporte {
+                    static crearTransporte(tipo) {
+                        switch (tipo) {
+                            case "camion":
+                                return new Camion();
+                            case "barco":
+                                return new Barco();
+                            default:
+                                throw new Error("Tipo de transporte no válido");
+                        }
+                    }
+                }
+
+                // Uso
+                const envio1 = CreadorTransporte.crearTransporte("camion");
+                console.log(envio1.entregar()); // Entrega por carretera
+
+                const envio2 = CreadorTransporte.crearTransporte("barco");
+                console.log(envio2.entregar()); // Entrega por mar
+            </code>
+        </pre>
+    </section>
   </main>
 
   <footer class="bg-gray-800 text-gray-200 text-center py-4 mt-8">
